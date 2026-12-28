@@ -64,8 +64,8 @@ These classes act like shortcuts — combine them freely to get the spacing and 
 
 === Understanding Class Names and Breakpoints
 
-Bootstrap’s utility class system follows a simple pattern:
-`{property}{side?}-{size?}`
+Bootstrap spacing utilities follow a simple pattern:
+`\{property}{side?}-\{size}`
 
 Examples:
 
@@ -98,19 +98,20 @@ They represent screen sizes where the layout changes:
 
 Example:  
 `col-md-6` means the element takes up half the width (6 columns) on medium screens and larger — and becomes full width on smaller screens.  
-See the <<Working_with_the_Grid_System,Working with the Grid System>> section for more on how the grid divides rows into 12 columns and handles responsive layouts.
+See the <<grid-system,Working with the Grid System>> section for more on how the grid divides rows into 12 columns and handles responsive layouts.
 
 == Applying Bootstrap in Layouts
 
 Now that you understand the building blocks, let’s use them to create responsive layouts and reusable components.
 
+[#grid-system]
 === Working with the Grid System
 
 The **grid system** is one of Bootstrap’s most useful features for creating responsive layouts. 
 Bootstrap’s grid system divides each row into **12 equal columns**, and you specify how many columns an element should span using classes like `col-6` (half width) or `col-4` (one third width). 
-Columns automatically resize and stack on smaller screens, and multiple columns in a row will wrap as needed if their total exceeds 12.
+A class such as `col-6` keeps each column at half the row width on every screen. To stack columns on smaller screens, use a breakpoint class such as `col-md-6`: each column then takes half the row from medium screens upwards, and the full width below that breakpoint. If the column widths in a row add up to more than 12, the extra columns wrap onto the next line.
 
-You place content inside `.row` and `.col` containers, and Bootstrap automatically handles the layout across screen sizes.
+You place content inside `.row` and `.col` containers. Breakpoint classes decide when that layout changes across screen sizes.
 
 [source,html]
 ----
@@ -130,7 +131,7 @@ What’s happening here:
 
 * `.row` creates a horizontal group of columns.  
 * `.col-md-6` makes each column take up half the row on medium screens and larger, and full width on smaller screens.  
-* You can mix and match column widths, stack them on smaller screens, and nest rows for more complex layouts — all without writing custom CSS.
+* You can mix and match column widths, stack them on smaller screens with breakpoint classes, and nest rows for more complex layouts, all without writing custom CSS.
 
 NOTE: Despite being called a “grid,” Bootstrap’s grid system is based on **Flexbox**, not CSS Grid (`display: grid`). 
 It still uses rows and columns like a grid, but under the hood, `.row` uses `display: flex` to handle layout and responsiveness.
@@ -171,7 +172,7 @@ You’ve already added the Bootstrap JS bundle in the setup step (with `<script>
 
 With that in place, you can add interactivity to your HTML using simple `data-bs-*` attributes — no custom JavaScript needed.
 
-For example, here’s a button that shows a dismissible alert:
+For example, here is a button that opens a modal:
 
 [source,html]
 ----
@@ -211,7 +212,7 @@ Here’s what’s happening:
 * The buttons inside the modal use `data-bs-dismiss="modal"` to close it — no custom JavaScript needed.  
 * Since you already included the Bootstrap JS bundle in the setup step, all of this works automatically.
 
-NOTE: You can use the same pattern for other interactive components like dropdowns, tooltips, and collapses. Bootstrap handles the behavior for you via `data-bs-*` attributes.
+NOTE: You can use a similar pattern for other interactive components such as dropdowns and collapses. Bootstrap handles the behaviour for you via `data-bs-*` attributes. Tooltips need a small amount of JavaScript to initialise them; see the Bootstrap documentation for that.
 
 
 == Learn More and Explore
