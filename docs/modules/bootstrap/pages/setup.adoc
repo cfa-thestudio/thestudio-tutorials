@@ -1,0 +1,108 @@
+= Importing Bootstrap
+:navtitle: Importing Bootstrap
+:imagesdir: ../images
+:figure-caption!:
+
+You can add Bootstrap to your project using a **CDN** or by **downloading locally**.
+
+== Create the HTML file
+
+[arabic]
+. Create a folder for this tutorial, for example `workshop`, and add an `index.html` file inside it.
+. Add a minimal HTML document. Include the viewport meta tag so the page can adapt to smaller screens:
++
+[source,html]
+----
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weekend workshop</title>
+  </head>
+  <body>
+    <h1>Weekend workshop</h1>
+    <p>A small page for practising Bootstrap.</p>
+  </body>
+</html>
+----
+
+. Open `index.html` in the browser. At this stage the page uses the browser's default styles.
++
+.Weekend workshop page before Bootstrap
+image::setup-plain-html.png[Weekend workshop page before Bootstrap, 90%]
+
+== Include via CDN
+
+A Content Delivery Network (CDN) is a network of servers that delivers files such as CSS and JavaScript to users from a nearby server. Using a CDN for Bootstrap means the browser can load the framework files without you storing them in the project. This tutorial pins Bootstrap to version `5.3.8`, so the page keeps that version until you change the links.
+
+To use Bootstrap via CDN, you need to include:
+
+* The **CSS `<link>`** in the `<head>` section of your HTML, so styles are applied as the page loads.
+* The **JS `<script>`** before the closing `</body>` tag, so interactive components such as modals and dropdowns work correctly.
+
+[arabic]
+. Add the Bootstrap CSS and JavaScript links to `index.html`:
++
+[source,html]
+----
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weekend workshop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <h1>Weekend workshop</h1>
+    <p>A small page for practising Bootstrap.</p>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
+----
+
+. Reload the page. Bootstrap's CSS reset changes the default font and spacing, even before you add any Bootstrap classes.
++
+.Weekend workshop page after loading Bootstrap
+image::setup-bootstrap-loaded.png[Weekend workshop page after loading Bootstrap, 90%]
+
+. Add a Bootstrap button to check that the stylesheet is applied:
++
+[source,html]
+----
+    <h1>Weekend workshop</h1>
+    <p>A small page for practising Bootstrap.</p>
+    <button type="button" class="btn btn-primary">Bootstrap is working</button>
+----
+
+. Reload the page. If Bootstrap is working, the button uses Bootstrap's primary colour and padding.
++
+.Bootstrap button confirming that the stylesheet is loaded
+image::setup-bootstrap-button.png[Bootstrap button confirming that the stylesheet is loaded, 90%]
+
+NOTE: Keep this `index.html` file. The next page builds the workshop layout in the same document.
+
+== Download Locally
+
+You can also **download the compiled files manually** instead of using a **CDN**.
+
+[arabic]
+. Go to https://getbootstrap.com[window=_blank].
+. Download the compiled CSS and JS files.
+. Place them in your project folders, for example:
++
+image::bootstrap-project-structure.png[Project structure example]
+. Link the files in your HTML. Make sure your **custom CSS** comes *after* Bootstrap, and your **custom JS** comes *after* Bootstrap's bundle, so overrides and scripts work correctly:
++
+[source,html]
+----
+<!-- In the <head> -->
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/custom.css">
+
+<!-- Before closing </body> -->
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/index.js"></script>
+----

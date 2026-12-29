@@ -1,0 +1,337 @@
+= Using Bootstrap
+:navtitle: Using Bootstrap
+:imagesdir: ../images
+:figure-caption!:
+
+Keep the Bootstrap CSS and JavaScript links from the setup page. Replace the contents of `<body>` as you go, and leave the `<script>` tag at the end.
+
+== Start with a container
+
+A **container** centres the page content and adds horizontal padding.
+
+[arabic]
+. Replace the body content with a container, a heading, and a short introduction:
++
+[source,html]
+----
+  <body>
+    <div class="container">
+      <h1>Weekend workshop</h1>
+      <p>Three short sessions on HTML, CSS, and JavaScript.</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+----
+
+. Reload the page. The heading and paragraph now sit in a centred column with space on both sides.
++
+.Workshop page with a Bootstrap container
+image::using-container.png[Workshop page with a Bootstrap container, 90%]
+
+== Style with utility classes
+
+A **utility class** applies one style, such as spacing, alignment, or colour.
+
+Spacing utilities follow this pattern:
+`\{property}\{sides}-\{size}`
+
+Examples:
+
+* `mt-4` means margin-top, spacing size 4
+* `py-2` means padding on the top and bottom, spacing size 2
+
+Examples of common utility classes:
+
+[cols="1,2", options="header"]
+|===
+| Want to... | Use this class
+
+| Add margin
+| `m-3`, `mt-4`, `mb-2`
+
+| Add padding
+| `p-3`, `py-2`
+
+| Center text
+| `text-center`
+
+| Round corners
+| `rounded`
+
+| Make something full width
+| `w-100`
+
+| Change text color
+| `text-danger`, `text-success`
+
+| Change background color
+| `bg-light`, `bg-dark`, `bg-primary`
+|===
+
+[arabic]
+. Add utility classes to the container content:
++
+[source,html]
+----
+    <div class="container">
+      <h1 class="mt-4 text-center text-primary">Weekend workshop</h1>
+      <p class="lead text-center">Three short sessions on HTML, CSS, and JavaScript.</p>
+    </div>
+----
+
++
+Here, `mt-4` adds space above the heading, `text-center` centres the text, `text-primary` uses Bootstrap's primary colour, and `lead` makes the paragraph stand out.
+. Reload the page.
++
+.Workshop heading styled with Bootstrap utility classes
+image::using-utilities.png[Workshop heading styled with Bootstrap utility classes, 90%]
+
+== Add cards
+
+A **card** groups related content. It uses a `card` element and a `card-body`.
+
+[arabic]
+. Add three cards under the introduction, one for each workshop session:
++
+[source,html]
+----
+    <div class="container">
+      <h1 class="mt-4 text-center text-primary">Weekend workshop</h1>
+      <p class="lead text-center">Three short sessions on HTML, CSS, and JavaScript.</p>
+
+      <div class="card mt-4">
+        <div class="card-body">
+          <h2 class="card-title h5">HTML basics</h2>
+          <p class="card-text">Build the structure of the workshop page.</p>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-body">
+          <h2 class="card-title h5">CSS layouts</h2>
+          <p class="card-text">Place the session cards side by side.</p>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-body">
+          <h2 class="card-title h5">JavaScript in the browser</h2>
+          <p class="card-text">Open extra workshop details in a modal.</p>
+        </div>
+      </div>
+    </div>
+----
+
+. Reload the page. The three sessions now appear as stacked cards.
++
+.Workshop sessions shown as Bootstrap cards
+image::using-cards.png[Workshop sessions shown as Bootstrap cards, 90%]
+
+[#grid-system]
+== Arrange the cards with the grid
+
+The **grid system** divides each row into **12 columns**. Place content in a `row`, then give each column a class for how many of those 12 columns it should take.
+
+A class such as `col-6` keeps each column at half the row width on every screen. To stack columns on smaller screens, use a breakpoint class such as `col-md-4`: each column then takes one third of the row from medium screens upwards, and the full width below that breakpoint.
+
+Breakpoints are the screen widths where the layout can change:
+
+[cols="1,1,2", options="header"]
+|===
+| Breakpoint | Width | Example usage
+
+| `sm`
+| ≥576px
+| Small devices (phones)
+
+| `md`
+| ≥768px
+| Medium devices (tablets)
+
+| `lg`
+| ≥992px
+| Large devices (laptops)
+
+| `xl`
+| ≥1200px
+| Extra large (desktops)
+|===
+
+`col-md-4` means the element takes 4 of the 12 columns on medium screens and larger, and the full width on smaller screens.
+
+NOTE: Despite being called a grid, Bootstrap's grid system is based on **Flexbox**, not CSS Grid (`display: grid`). It still uses rows and columns, but under the hood `.row` uses `display: flex`.
+
+[arabic]
+. Wrap the three cards in a `row`, and put each card in a `col-md-4` column. Move the `mt-4` spacing onto the row:
++
+[source,html]
+----
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="card-title h5">HTML basics</h2>
+              <p class="card-text">Build the structure of the workshop page.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mt-3 mt-md-0">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="card-title h5">CSS layouts</h2>
+              <p class="card-text">Place the session cards side by side.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mt-3 mt-md-0">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="card-title h5">JavaScript in the browser</h2>
+              <p class="card-text">Open extra workshop details in a modal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+----
+
++
+`h-100` makes each card fill the height of its column. `mt-3 mt-md-0` keeps space between stacked cards on small screens, and removes that extra top margin when the cards sit side by side.
+. Reload the page on a wide window. The three cards sit in one row.
++
+.Workshop cards arranged with the Bootstrap grid on a wide screen
+image::using-grid-desktop.png[Workshop cards arranged with the Bootstrap grid on a wide screen, 90%]
+. Narrow the browser window, or open the page on a smaller screen. The cards stack.
++
+.Workshop cards stacked on a narrow screen
+image::using-grid-mobile.png[Workshop cards stacked on a narrow screen, 70%]
+
+NOTE: `col-4` keeps each card at one third of the row on every screen, including a narrow screen. `col-md-4` stacks the cards below the `md` breakpoint.
+
+== Open a modal
+
+A **modal** opens a dialog above the page. Connect the button and the modal with `data-bs-*` attributes.
+
+[arabic]
+. Add a button under the cards, and add the modal markup before the Bootstrap script:
++
+[source,html]
+----
+      <div class="text-center mt-4">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#workshopModal">
+          Workshop details
+        </button>
+      </div>
+    </div>
+
+    <div class="modal fade" id="workshopModal" tabindex="-1" aria-labelledby="workshopModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="workshopModalLabel">Workshop details</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Saturday, 10:00 to 16:00. Bring a laptop and the workshop files.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+----
+
++
+`data-bs-toggle="modal"` tells Bootstrap that the button opens a modal. `data-bs-target="#workshopModal"` selects the modal with that `id`. The buttons with `data-bs-dismiss="modal"` close it.
+. Reload the page and select **Workshop details**. The modal opens above the workshop page.
++
+.Workshop details modal opened with Bootstrap JavaScript
+image::using-modal.png[Workshop details modal opened with Bootstrap JavaScript, 90%]
+
+NOTE: You can use a similar pattern for other interactive components such as dropdowns and collapses. Bootstrap handles the behaviour for you via `data-bs-*` attributes. Tooltips need a small amount of JavaScript to initialise them; see the Bootstrap documentation for that.
+
+== Check the finished page
+
+The finished `index.html` should match this document:
+
+[source,html]
+----
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weekend workshop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="mt-4 text-center text-primary">Weekend workshop</h1>
+      <p class="lead text-center">Three short sessions on HTML, CSS, and JavaScript.</p>
+
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="card-title h5">HTML basics</h2>
+              <p class="card-text">Build the structure of the workshop page.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mt-3 mt-md-0">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="card-title h5">CSS layouts</h2>
+              <p class="card-text">Place the session cards side by side.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mt-3 mt-md-0">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="card-title h5">JavaScript in the browser</h2>
+              <p class="card-text">Open extra workshop details in a modal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#workshopModal">
+          Workshop details
+        </button>
+      </div>
+    </div>
+
+    <div class="modal fade" id="workshopModal" tabindex="-1" aria-labelledby="workshopModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="workshopModalLabel">Workshop details</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Saturday, 10:00 to 16:00. Bring a laptop and the workshop files.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
+----
+
+== Learn More
+
+Refer to the https://getbootstrap.com/docs/5.3/getting-started/introduction/[official Bootstrap documentation, window=_blank] for more components and examples.
