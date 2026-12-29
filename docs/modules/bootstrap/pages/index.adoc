@@ -2,17 +2,13 @@
 :navtitle: Bootstrap
 :description: Learn how to use Bootstrap CSS framework in your projects.
 :keywords: bootstrap, css, frontend, tutorial
+:imagesdir: ../images
 
-Bootstrap is a popular open-source CSS framework that helps developers build responsive, mobile-first websites quickly.  
-It provides a collection of prebuilt CSS classes, components, and utilities, allowing you to create visually appealing layouts without writing all the CSS from scratch.
+Bootstrap is a popular open-source CSS framework. It provides ready-made CSS classes, components, and utilities for building responsive pages.
 
-With Bootstrap, you can:
+Use this tutorial to build a small weekend workshop page:
 
-* Include Bootstrap in your project via CDN or locally
-* Use the responsive grid system to organize your layouts
-* Apply prebuilt components like buttons, forms, modals, and alerts
+* xref:setup.adoc[Importing Bootstrap]
+* xref:using.adoc[Using Bootstrap]
 
-This tutorial will guide you through:
-
-* xref:setup.adoc[Importing Bootstrap into your project]
-* xref:using.adoc[Using the basics of Bootstrap for styling and layout]
+Refer to the https://getbootstrap.com/docs/5.3/getting-started/introduction/[official Bootstrap documentation, window=_blank] for more components and examples.
